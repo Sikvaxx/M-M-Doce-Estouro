@@ -30,7 +30,9 @@
   <div class="dh"><h2>Seu carrinho</h2><button class="x" id="close" aria-label="Fechar carrinho">&#10005;</button></div>
   <button class="itb" id="itb" type="button" aria-expanded="true" aria-controls="lines"><span id="itbText">Itens do pedido</span><i aria-hidden="true"></i></button>
   <div class="lines" id="lines"></div>
+  <button class="itb pgb" id="pgb" type="button" aria-expanded="true" aria-controls="payBody"><span>Entrega e pagamento</span><i aria-hidden="true"></i></button>
   <div class="foot" id="foot">
+    <div id="payBody">
     <div class="opts">
       <button class="tab" id="mRet">Retirada</button>
       <button class="tab" id="mEnt">Entrega (+ R$ 8,00)</button>
@@ -48,6 +50,7 @@
       </div>
       <div class="qr" id="qr" hidden></div>
       <small>Ou use a chave de telefone <b id="pixKey"></b>. Depois de pagar, envie o comprovante pelo WhatsApp.</small>
+    </div>
     </div>
     <input id="cname" type="text" placeholder="Seu nome" autocomplete="name">
     <div class="sr"><span>Subtotal</span><span id="sSub"></span></div>
@@ -210,7 +213,7 @@ function pixCode(valor){
     tlv('58','BR') + tlv('59', PIX_NAME) + tlv('60', PIX_CITY) + tlv('62', tlv('05','***')) + '6304';
   return p + crc16(p);
 }
-var pixText = '', qrObj = null, lastCode = '', qrShown = false, itemsOpen = true;
+var pixText = '', qrObj = null, lastCode = '', qrShown = false, itemsOpen = true, payOpen = true;
 function drawQR(){
   lastCode = pixText; $('qr').innerHTML = '';
   try { qrObj = new QRCode($('qr'), {text: pixText, width: 180, height: 180, correctLevel: QRCode.CorrectLevel.M}); } catch(e) {}
@@ -269,6 +272,9 @@ function update(){
   $('genqr').textContent = qrShown ? 'Ocultar QR Code' : 'Gerar QR Code';
   $('genqr').setAttribute('aria-expanded', qrShown);
   $('foot').style.display = keys.length ? '' : 'none';
+  $('pgb').style.display = keys.length ? '' : 'none';
+  $('pgb').setAttribute('aria-expanded', payOpen);
+  $('payBody').hidden = !payOpen;
   $('sSub').textContent = brl(sum);
   $('sFee').textContent = fee ? brl(fee) : 'Grátis';
   $('sTot').textContent = brl(total);
@@ -294,6 +300,7 @@ $('copy').onclick = function(){
   var t = document.createElement('textarea'); t.value = pixText; t.style.position = 'fixed'; t.style.opacity = '0';
   document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); ok(); }catch(e){} t.remove();
 };
+$('pgb').onclick = function(){ payOpen = !payOpen; update(); };
 $('itb').onclick = function(){ itemsOpen = !itemsOpen; update(); };
 $('genqr').onclick = function(){
   if (!qrShown && typeof QRCode === 'undefined') { this.textContent = 'QR indisponível, copie o código'; return; }
