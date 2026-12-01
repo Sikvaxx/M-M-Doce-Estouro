@@ -205,3 +205,11 @@ main{animation:rise .6s .25s backwards}
 }
 @keyframes fOut{from{opacity:1}to{opacity:0}}
 @keyframes fIn{from{opacity:0}to{opacity:1}}
+
+/* ===== foto dentro do card (Os queridinhos) ===== */
+.card .th{overflow:hidden}
+.card .th img{width:100%;height:100%;object-fit:cover;object-position:center 62%;display:block}
+
+/* ===== barrinha de minimizar pagamento ===== */
+.pgb{border-top:var(--st)}
+.pgb+.foot{border-top:0}
